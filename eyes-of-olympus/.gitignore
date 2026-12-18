@@ -1,6 +1,0 @@
-node_modules/
-.DS_Store
-/tmp/
-*.log
-tests/e2e/output/
-shot-failure.png

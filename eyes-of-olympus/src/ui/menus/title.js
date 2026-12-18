@@ -56,7 +56,7 @@ export function createTitleScreen(game, ui, menus) {
     }
     nav.append(button('New God', () => menus.openNewGod(), { focus: !latest, primary: !latest }));
     if (latest) nav.append(button('Load', () => menus.openSlots('load')));
-    nav.append(button('Campaign V', () => { location.href = '../campaign-vinny/'; }));
+    nav.append(button('Campaign V', () => { location.href = '../campaign-vinny/index.html'; }));
     nav.append(button('Settings', () => menus.openSettings()), button('How to Play', () => menus.openHowTo()), button('Credits', () => menus.openCredits()));
     if (hadFocus || document.activeElement === document.body || document.activeElement === el) { const f = nav.querySelector('[data-autofocus]') || nav.querySelector('button'); if (f) f.focus({ preventScroll: true }); }
   }

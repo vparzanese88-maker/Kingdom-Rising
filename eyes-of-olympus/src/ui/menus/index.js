@@ -3,6 +3,7 @@
 //   const menus = createMenus(game, ui)
 //   menus.showTitle()            (also shown automatically whenever game.mode becomes 'menu')
 //   menus.openNewGod() · menus.openSlots('load'|'save') · menus.openSettings(tab?) · menus.openHowTo() · menus.openCredits()
+//   menus.openCampaignM()        an empty Campaign M screen (title and Back only)
 //   menus.openPause() · menus.isPauseOpen()
 //   menus.startRun({godId, peopleId, seed?, slot?})   start a run and save it at once
 //   menus.loadSlot(slot) → Promise<bool>              load with friendly failure handling
@@ -42,6 +43,13 @@ export function createMenus(game, ui) {
     openSlots(mode) { return openSlots(game, ui, menus, mode); },
     openHowTo() { return openHowTo(game, ui); },
     openCredits() { return openCredits(game, ui); },
+    /** Campaign M: an empty screen for now (title, Back, nothing else). */
+    openCampaignM() {
+      const frame = menuFrame({ title: 'Campaign M', narrow: true, onBack: () => handle.close() });
+      frame.foot.append(h('span.eoo-foot-hint'), h('button.eoo-btn.primary', { type: 'button', 'data-autofocus': '', onclick: () => handle.close() }, 'Back'));
+      const handle = ui.screens.push({ id: 'campaign-m', el: frame.el, veil: 'dark', onEscape: () => handle.close() });
+      return handle;
+    },
     openSettings(tab) {
       const frame = menuFrame({ title: 'Settings', kicker: 'Changes apply at once and are remembered', wide: true, onBack: () => handle.close() });
       const view = createSettingsView(game, ui, { tab });

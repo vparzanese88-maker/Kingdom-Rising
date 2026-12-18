@@ -1,0 +1,23 @@
+{
+  "name": "campaign-vinny",
+  "version": "1.0.0",
+  "description": "Eyes of Olympus — a real-time 3D god game. You are a Greek god watching over a living civilization through the ages.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "watch": "node build.mjs --watch",
+    "start": "node tools/serve.mjs",
+    "test": "node --test \"tests/unit/*.test.js\"",
+    "test:e2e": "node tests/e2e/run.mjs",
+    "shot": "node tools/shot.mjs",
+    "guide": "node tools/gen-guide.mjs",
+    "package:itch": "node build.mjs && node tools/package-itch.mjs",
+    "check:itch": "node tools/check-itch.mjs"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "esbuild": "^0.24.0",
+    "three": "^0.170.0"
+  }
+}

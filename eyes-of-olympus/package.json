@@ -11,9 +11,7 @@
     "test": "node --test \"tests/unit/*.test.js\"",
     "test:e2e": "node tests/e2e/run.mjs",
     "shot": "node tools/shot.mjs",
-    "guide": "node tools/gen-guide.mjs",
-    "package:itch": "node build.mjs && node tools/package-itch.mjs",
-    "check:itch": "node tools/check-itch.mjs"
+    "guide": "node tools/gen-guide.mjs"
   },
   "license": "MIT",
   "devDependencies": {

@@ -20,8 +20,7 @@ export function createTitleScreen(game, ui, menus) {
       h('div', { html: EYE_MARK }),
       h('h1.eoo-title-name', { 'aria-label': 'Eyes of Olympus' }, h('span', 'Eyes'), h('span.eoo-title-of', 'of'), h('span', 'Olympus')),
       rule(),
-      h('p.eoo-title-sub', 'A living world beneath a watching god'),
-      h('p.eoo-title-sub', { style: 'color:#f0c96a;letter-spacing:.35em;margin-top:.4em' }, 'Campaign V')),
+      h('p.eoo-title-sub', 'A living world beneath a watching god')),
     nav,
     h('p.eoo-title-foot', 'An original work · Plays entirely offline · Every ending is yours to choose'));
 
